@@ -1,0 +1,157 @@
+body {
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  background: linear-gradient(to right, #ffe6f0, #e6f7ff);
+  margin: 0;
+  padding: 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* TITLE */
+h1 {
+  color: #ff4da6;
+  margin-bottom: 10px;
+}
+
+/* GAME BOARD */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 420px;
+  margin: auto;
+  padding: 10px;
+}
+
+/* CARD */
+.card {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+/* INNER FLIP */
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.card.flip .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* FRONT & BACK */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  backface-visibility: hidden;
+}
+
+/* FRONT */
+.card-front {
+  background: linear-gradient(135deg, #ffb3d9, #ff66b2);
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.4);
+}
+
+/* BACK */
+.card-back {
+  background: #ffffff;
+  transform: rotateY(180deg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* TAP EFFECT */
+.card:active {
+  transform: scale(0.95);
+}
+
+/* RESTART BUTTON */
+#restartBtn,
+#playAgain {
+  background: linear-gradient(135deg, #ff66b2, #ff3385);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 15px;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+}
+
+#restartBtn:hover,
+#playAgain:hover {
+  transform: scale(1.05);
+}
+
+#restartBtn:active,
+#playAgain:active {
+  transform: scale(0.95);
+}
+
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 182, 193, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========================= */
+/* 📱 MOBILE (<= 480px) */
+/* ========================= */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .game-board {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 320px;
+  }
+
+  #restartBtn {
+    width: 80%;
+    font-size: 14px;
+    padding: 8px;
+  }
+}
+
+/* ========================= */
+/* 📲 TABLET */
+/* ========================= */
+@media (min-width: 481px) and (max-width: 768px) {
+  .game-board {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 400px;
+  }
+}
+
+/* ========================= */
+/* 💻 DESKTOP */
+/* ========================= */
+@media (min-width: 1024px) {
+  .game-board {
+    max-width: 500px;
+  }
+}
